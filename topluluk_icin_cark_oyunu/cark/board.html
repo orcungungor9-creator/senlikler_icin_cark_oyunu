@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Çarkıfelek - Yarışma Ekranı </title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <!-- Animated Background Elements -->
+  <div class="board-bg-element bg-1"></div>
+  <div class="board-bg-element bg-2"></div>
+  <div class="nature-bg">
+    <div class="nature-item float-1">🌳</div>
+    <div class="nature-item float-2">🌸</div>
+    <div class="nature-item float-3">🦋</div>
+    <div class="nature-item float-4">🌻</div>
+    <div class="nature-item float-5">🐞</div>
+    <div class="nature-item float-6">🌼</div>
+    <div class="nature-item float-7">🐝</div>
+    <div class="nature-item float-8">🌲</div>
+  </div>
+
+  <div class="board-container">
+    <button class="settings-btn" id="btn-open-admin" title="Gelişmiş Ayarları Aç">⚙️</button>
+
+    <!-- Top Spinning Decoration -->
+    <div class="top-decoration">
+      <div class="spinning-flower">
+        <div class="petal" style="--i:0"></div>
+        <div class="petal" style="--i:1"></div>
+        <div class="petal" style="--i:2"></div>
+        <div class="petal" style="--i:3"></div>
+        <div class="petal" style="--i:4"></div>
+        <div class="petal" style="--i:5"></div>
+        <div class="petal" style="--i:6"></div>
+        <div class="petal" style="--i:7"></div>
+        <div class="flower-center"></div>
+      </div>
+    </div>
+
+    <!-- Header: Stats -->
+    <header class="board-header">
+      <div class="stat-box glass-panel">
+        <div class="stat-title">Toplam Puan</div>
+        <div class="stat-value" id="display-score">0</div>
+      </div>
+
+      <div class="community-title" style="text-align: center;">
+        <div style="display: inline-block; position: relative; text-align: center; line-height: 1.2;">
+          <img src="logo_ust.jpg" alt="Logo Sol"
+            style="position: absolute; right: 100%; top: 50%; transform: translateY(-65%); margin-right: 30px; width: 118px; height: 118px; object-fit: contain; border-radius: 50%; background: white; padding: 4px; box-shadow: 0 4px 10px rgba(0,0,0,0.15);">
+          <img src="pau_logo.png" alt="Logo Sağ"
+            style="position: absolute; left: 100%; top: 50%; transform: translateY(-65%); margin-left: 30px; width: 118px; height: 118px; object-fit: contain; border-radius: 50%; background: white; padding: 4px; box-shadow: 0 4px 10px rgba(0,0,0,0.15);">
+          YAZILIM GELİŞTİRME<br>TOPLULUĞU
+        </div>
+      </div>
+
+      <div class="stat-box glass-panel">
+        <div class="stat-title">Kalan Hak</div>
+        <div class="stat-value" id="display-spins">3</div>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="board-main">
+
+      <!-- Welcome Text Logo -->
+      <div class="logo" id="logo-text">
+        ÇARKIFELEĞE<br>HOŞ GELDİNİZ
+      </div>
+
+      <div class="question-container glass-panel" id="question-panel">
+        <div class="question-text" id="display-question">
+          <!-- Soru buraya gelecek -->
+        </div>
+        <div class="options-grid" id="options-panel" style="display:none;">
+          <button class="option-btn" id="opt-A"><span class="option-label">A)</span> <span id="text-A">Seçenek
+              A</span></button>
+          <button class="option-btn" id="opt-B"><span class="option-label">B)</span> <span id="text-B">Seçenek
+              B</span></button>
+          <button class="option-btn" id="opt-C"><span class="option-label">C)</span> <span id="text-C">Seçenek
+              C</span></button>
+          <button class="option-btn" id="opt-D"><span class="option-label">D)</span> <span id="text-D">Seçenek
+              D</span></button>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Persistent Control Bar at Bottom -->
+    <div class="control-bar glass-panel" id="control-bar">
+      <div class="control-group-inline" style="position: relative;" id="points-container">
+        <label>Kazanılan Puan:</label>
+        <input type="number" id="input-wheel-points" list="points-list" placeholder="Seç/Yaz (Örn: 500)">
+        <datalist id="points-list">
+          <option value="100"></option>
+          <option value="150"></option>
+          <option value="200"></option>
+          <option value="250"></option>
+          <option value="300"></option>
+          <option value="350"></option>
+          <option value="400"></option>
+          <option value="500"></option>
+        </datalist>
+        <div id="points-warning" class="tooltip-warning">Puan Girin!</div>
+      </div>
+      <div class="control-group-inline" style="position: relative;">
+        <label>Soru Alanı:</label>
+        <select id="select-category">
+          <option value="" disabled selected>Kategori Seçin</option>
+          <option value="felsefe">Felsefe</option>
+          <option value="bilim">Bilim</option>
+          <option value="din">Din</option>
+          <option value="matematik">Matematik</option>
+          <option value="tekstil">Tekstil</option>
+          <option value="araba">Araba</option>
+          <option value="futbol">Futbol</option>
+          <option value="basketbol">Basketbol</option>
+          <option value="botanik">Botanik</option>
+          <option value="kimya">Kimya</option>
+          <option value="genelkultur">Genel Kültür</option>
+          <option value="teknoloji">Teknoloji</option>
+          <option value="tarih">Tarih</option>
+          <option value="yazilim">Yazılım</option>
+          <option value="fitness">Vücut Geliştirme</option>
+          <option value="saglik">Sağlık (Tıp)</option>
+        </select>
+        <div id="category-warning" class="tooltip-warning">Kategori Seçin!</div>
+      </div>
+      <button class="btn btn-primary" id="btn-send-question">SORUYU GÖNDER</button>
+      <button class="btn btn-change" id="btn-change-question" disabled title="Oyun başına 1 kez kullanılabilir">🔄 DEĞİŞTİR (1)</button>
+
+      <div class="divider"></div>
+
+      <button class="btn btn-secondary" id="btn-toggle-category-lock">TEKRAR SEÇİM: KAPALI</button>
+      <button class="btn btn-danger" id="quick-bankrupt">İFLAS</button>
+      <button class="btn btn-warning" id="quick-pass">PAS</button>
+      <button class="btn btn-accent" id="quick-clear" style="display:none;">🧹 TAHTAYI TEMİZLE</button>
+    </div>
+
+    <!-- Overlays -->
+    <div class="overlay-message" id="overlay-bankrupt" style="flex-direction: column;">
+      <div class="overlay-text text-danger">İFLAS!</div>
+      <div class="overlay-subtext"
+        style="color: var(--danger); font-size: 3rem; font-weight: 900; margin-top: 1rem; text-shadow: 0 4px 10px rgba(0,0,0,0.2);">
+        Puanınız sıfırlandı!</div>
+    </div>
+
+    <div class="overlay-message" id="overlay-pass" style="flex-direction: column;">
+      <div class="overlay-text text-warning">PAS!</div>
+      <div class="overlay-subtext"
+        style="color: var(--warning); font-size: 5rem; font-weight: 900; margin-top: 1rem; text-shadow: 0 4px 10px rgba(0,0,0,0.2);">
+        -1 HAK</div>
+    </div>
+
+    <!-- Game Over Overlay -->
+    <div class="overlay-message" id="overlay-gameover"
+      style="background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); flex-direction: column; justify-content: center; align-items: center;">
+      <!-- Logo Side (Absolute Left) -->
+      <div style="position: absolute; left: 5%; top: 50%; transform: translateY(-50%); z-index: 1;">
+        <img src="logo_yeni.jpg" alt="Topluluk Logosu"
+          style="width: 350px; height: 350px; object-fit: contain; background: white; padding: 8px; filter: drop-shadow(0 10px 25px rgba(0,0,0,0.15)); border-radius: 50%;">
+      </div>
+      <!-- Content Side -->
+      <div style="display: flex; flex-direction: column; align-items: center; text-align: center; z-index: 10;">
+        <div class="overlay-text text-warning"
+          style="font-size: 5rem; margin-bottom: 2rem; transform: none; text-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+          YARIŞMA BİTTİ</div>
+        <div style="font-size: 4rem; color: #475569; font-weight: bold;">Skorun: <span id="final-score"
+            style="color: var(--primary);">0</span></div>
+        <button class="btn btn-primary" id="btn-restart-game"
+          style="margin-top: 2rem; font-size: 2rem; padding: 1rem 3rem; box-shadow: 0 10px 20px rgba(255,8,68,0.2);">YENİ
+          OYUN</button>
+        <div id="award-message" style="display: none; font-size: 2rem; color: #10b981; font-weight: bold; margin-top: 2rem; max-width: 500px; line-height: 1.3; text-shadow: 0 2px 5px rgba(0,0,0,0.1);">1000 puanı aştınız! Ödül almaya hak kazandınız! 🎁</div>
+      </div>
+      <!-- Photo Side (Absolute Right) -->
+      <div style="position: absolute; right: 5%; top: 50%; transform: translateY(-50%); width: 330px; height: 330px;">
+        <!-- Text -->
+        <style>
+          @import url('https://fonts.googleapis.com/css2?family=Chewy&display=swap');
+        </style>
+        <div
+          style="position: absolute; top: -120px; left: -60px; width: 450px; display: flex; flex-direction: column; align-items: center; transform: rotate(-5deg); z-index: 5;">
+          <div
+            style="font-family: 'Chewy', 'Comic Sans MS', cursive; font-size: 2.2rem; color: #f43f5e; font-weight: normal; text-align: center; text-shadow: 2px 2px 0px white, -1px -1px 0px white, 1px -1px 0px white, -1px 1px 0px white, 0 4px 8px rgba(0,0,0,0.2); line-height: 1.1; letter-spacing: 1px;">
+            WhatsApp ve Instagram<br>Hesaplarımız
+          </div>
+        </div>
+        <!-- WhatsApp QR -->
+        <div
+          style="position: absolute; top: 0; left: 0; background: white; padding: 1rem; border-radius: 16px; box-shadow: -5px 10px 25px rgba(0,0,0,0.15); transform: rotate(-8deg); z-index: 2;">
+          <img src="photo.png" alt="WhatsApp QR"
+            style="width: 146px; height: 146px; object-fit: contain; border-radius: 12px; display: block;">
+        </div>
+        <!-- Second QR -->
+        <div
+          style="position: absolute; top: 140px; left: 160px; background: white; padding: 1rem; border-radius: 16px; box-shadow: 5px 10px 25px rgba(0,0,0,0.1); transform: rotate(12deg); z-index: 1;">
+          <img src="new_qr.png" alt="QR Kodu"
+            style="width: 146px; height: 146px; object-fit: contain; border-radius: 12px; display: block;">
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Admin Overlay & Modal (Only for advanced settings now) -->
+  <div id="admin-overlay"></div>
+  <aside id="admin-modal" class="glass-panel">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+      <h2 style="margin: 0; font-size: 1.5rem;">Gelişmiş Ayarlar</h2>
+      <button class="btn btn-danger" id="btn-close-admin" style="padding: 0.5rem 1rem;">Kapat (F2)</button>
+    </div>
+
+    <div class="admin-section">
+      <h3>Görünüm Ayarları</h3>
+      <div class="control-group">
+        <label>Tema Seçimi</label>
+        <select id="select-theme">
+          <option value="light">Açık Tema (Bahar)</option>
+          <option value="dark">Koyu Tema (Gece)</option>
+          <option value="ultra-dark">Ultra Koyu Tema</option>
+          <option value="ocean">Okyanus Teması</option>
+          <option value="sunset">Günbatımı Teması</option>
+          <option value="orange">Portakal Teması</option>
+          <option value="tomato">Domates Teması</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="admin-section" style="margin-top: 2rem;">
+      <h3>Manuel Oyuncu Durumu</h3>
+      <div class="control-group">
+        <label>Kalan Çevirme Hakkı (Elle Müdahale)</label>
+        <div style="display: flex; gap: 1rem; align-items: center;">
+          <button class="btn btn-primary" id="btn-dec-spins">-</button>
+          <input type="number" id="input-spins" value="3" min="0" max="3"
+            style="text-align: center; font-size: 1.5rem; font-weight: bold;">
+          <button class="btn btn-primary" id="btn-inc-spins">+</button>
+        </div>
+      </div>
+      <div class="control-group" style="margin-top: 1rem;">
+        <label>Toplam Puan (Elle Müdahale)</label>
+        <input type="number" id="input-score" value="0" style="font-size: 1.5rem; font-weight: bold;">
+        <div class="action-row" style="margin-top: 0.5rem;">
+          <button class="btn btn-accent" id="btn-update-score">Puanı Güncelle</button>
+          <button class="btn btn-danger" id="btn-reset-game">Oyunu Sıfırla</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="admin-section" style="margin-top: 2rem;">
+      <h3>Soru Durumu</h3>
+      <div class="action-row" style="margin-top: 1rem;">
+        <button class="btn btn-success" id="btn-show-answer">Cevabı Göster (Zorla)</button>
+        <button class="btn btn-danger" id="btn-clear-board">Tahtayı Temizle (Zorla)</button>
+      </div>
+      <div class="action-row" style="margin-top: 0.5rem;">
+        <button class="btn btn-primary" id="btn-test-question" style="width: 100%;">Test Modu: KAPALI</button>
+      </div>
+      <div class="control-group" style="margin-top: 1rem;">
+        <label>Aktif Soru Önizleme</label>
+        <div style="background: rgba(0,0,0,0.3); padding: 1rem; border-radius: 8px;">
+          <p id="preview-question" style="color: #cbd5e1; font-style: italic;">Henüz soru gönderilmedi.</p>
+          <p id="preview-answer" style="color: var(--success); font-weight: bold; margin-top: 0.5rem;"></p>
+        </div>
+      </div>
+
+      <!-- Hidden compatibility buttons for board.js references -->
+      <div style="display:none;">
+        <button id="btn-bankrupt"></button>
+        <button id="btn-pass"></button>
+        <button id="btn-add-points"></button>
+      </div>
+    </div>
+  </aside>
+
+  <script src="questions.js"></script>
+  <script src="board.js"></script>
+</body>
+
+</html>
